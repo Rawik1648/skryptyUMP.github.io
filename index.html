@@ -31,38 +31,38 @@
                         "on-secondary-fixed": "#072104",
                         "on-surface": "#1b1c17",
                         "tertiary-container": "#29c1a5",
-                        "surface-container-highest": "#e4e3db",
+                        "surface-container-highest": "#dfd7c8",
                         "primary": "#963a26",
                         "primary-fixed": "#ffdad3",
-                        "surface-bright": "#fdfbf7",
+                        "surface-bright": "#fcfaf5",
                         "tertiary": "#006b5a",
                         "secondary-fixed": "#cbecbc",
                         "inverse-on-surface": "#f3f1e9",
                         "on-secondary-container": "#506c46",
                         "inverse-primary": "#ffb4a4",
                         "on-secondary": "#ffffff",
-                        "surface-container-lowest": "#ffffff",
+                        "surface-container-lowest": "#faf7f1",
                         "on-tertiary": "#ffffff",
-                        "surface": "#fdfbf7",
-                        "surface-variant": "#e4e3db",
+                        "surface": "#f8f4ec",
+                        "surface-variant": "#dfd7c8",
                         "on-background": "#1b1c17",
                         "on-tertiary-fixed-variant": "#005143",
                         "error-container": "#ffdad6",
                         "outline-variant": "#dcc0bb",
-                        "surface-container-high": "#eae8e0",
-                        "surface-container-low": "#f6f3eb",
+                        "surface-container-high": "#e6dfd2",
+                        "surface-container-low": "#f2ece2",
                         "secondary-fixed-dim": "#b0d0a2",
-                        "surface-dim": "#dcdad2",
+                        "surface-dim": "#d7cebe",
                         "on-primary": "#ffffff",
                         "primary-fixed-dim": "#ffb4a4",
-                        "surface-container": "#f0eee6",
+                        "surface-container": "#ede6da",
                         "primary-container": "#ff8c73",
                         "on-primary-fixed": "#3e0500",
                         "tertiary-fixed-dim": "#50dcbf",
                         "on-tertiary-container": "#00493d",
                         "on-secondary-fixed-variant": "#334d2a",
                         "secondary-container": "#cbecbc",
-                        "background": "#fdfbf7",
+                        "background": "#f8f4ec",
                         "on-surface-variant": "#56423e",
                         "on-error": "#ffffff",
                         "tertiary-fixed": "#71f9da",
@@ -90,7 +90,7 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #fdfbf7;
+            background-color: #f8f4ec;
             color: #1b1c17;
             scroll-behavior: smooth;
         }
@@ -253,9 +253,9 @@
 
 <body class="bg-surface text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
     <!-- TopAppBar -->
-    <header class="fixed top-0 w-full z-50 transition-all duration-300">
+    <header class="fixed top-0 w-full z-50 px-3 sm:px-4 transition-all duration-300">
         <nav
-            class="flex justify-between items-center w-full px-8 py-4 max-w-7xl mx-auto bg-[#fdfbf7]/80 dark:bg-stone-900/80 backdrop-blur-xl rounded-full mt-4 border border-outline-variant/30 shadow-sm">
+            class="flex justify-between items-center w-full px-6 md:px-8 py-4 max-w-7xl mx-auto bg-[#f8f4ec]/85 dark:bg-stone-900/80 backdrop-blur-xl rounded-full mt-4 border border-outline-variant/30 shadow-sm">
             <div class="flex items-center gap-3">
                 <div class="flex items-center justify-center w-10 h-10 text-white rounded-full overflow-hidden">
                     <img src="https://i.postimg.cc/T328JYNM/fd3f8536-c21a-4ff4-9d79-dcb23db9124c.jpg"
@@ -278,30 +278,50 @@
                     href="#faq" style="">FAQ</a>
             </div>
             <div class="md:hidden">
-                <span class="material-symbols-outlined text-primary cursor-pointer" data-icon="menu"
-                    style="">menu</span>
+                <button id="mobile-menu-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false"
+                    aria-controls="mobile-menu"
+                    class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low transition-colors">
+                    <span id="mobile-menu-icon" class="material-symbols-outlined text-primary text-2xl" data-icon="menu"
+                        style="">menu</span>
+                </button>
             </div>
         </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="hidden md:hidden max-w-7xl mx-auto mt-2 px-5 py-4 bg-[#f8f4ec]/95 dark:bg-stone-900/95 backdrop-blur-xl rounded-2xl border border-outline-variant/30 shadow-lg font-manrope tracking-tight font-bold">
+            <div class="flex flex-col gap-2">
+                <a class="mobile-menu-link py-2.5 px-3 rounded-xl text-stone-600 dark:text-stone-400 font-medium hover:bg-surface-container-low hover:text-[#9e412e] transition-all duration-200"
+                    href="#sklep">Sklep</a>
+                <a class="mobile-menu-link py-2.5 px-3 rounded-xl text-primary font-bold hover:bg-surface-container-low transition-all duration-200 flex items-center gap-2"
+                    href="#kurs-ekg"><span class="inline-block w-2 h-2 rounded-full bg-primary flex-shrink-0"></span>Darmowy Kurs EKG</a>
+                <a class="mobile-menu-link py-2.5 px-3 rounded-xl text-stone-600 dark:text-stone-400 font-medium hover:bg-surface-container-low hover:text-[#9e412e] transition-all duration-200"
+                    href="#o-mnie">O mnie</a>
+                <a class="mobile-menu-link py-2.5 px-3 rounded-xl text-stone-600 dark:text-stone-400 font-medium hover:bg-surface-container-low hover:text-[#9e412e] transition-all duration-200"
+                    href="#workflow">Workflow</a>
+                <a class="mobile-menu-link py-2.5 px-3 rounded-xl text-stone-600 dark:text-stone-400 font-medium hover:bg-surface-container-low hover:text-[#9e412e] transition-all duration-200"
+                    href="#faq">FAQ</a>
+            </div>
+        </div>
     </header>
-    <main class="pt-32">
+    <main class="pt-24 md:pt-28">
         <!-- Hero Section -->
-        <section class="max-w-7xl mx-auto px-8 py-20 md:py-32 flex flex-col md:flex-row items-center gap-16">
-            <div class="flex-1 space-y-8 text-center md:text-left">
+        <section class="max-w-7xl mx-auto px-6 md:px-8 pt-6 pb-16 md:pt-8 md:pb-20 flex flex-col md:flex-row items-center gap-10 md:gap-12">
+            <div class="flex-1 space-y-6 text-center md:text-left">
                 <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/40 text-xs font-bold text-primary shadow-sm"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>Aktualizacja 2026/2027 • Nowe wydanie i darmowy Kurs EKG</div>
-                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter text-on-surface leading-[1.1]" style="">
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter text-on-surface leading-[1.08]" style="">
                     Zhackuj system nauki na medycynie</h1>
                 <p class="text-lg md:text-xl text-on-surface-variant max-w-2xl font-body leading-relaxed" style="">
                     Skondensowane skrypty AI + Fiszki Anki stworzone przez studenta dla studentów. Zero akademickiego
                     lania wody, same egzaminacyjne konkrety i „pewniaki" z giełdy.</p>
-                <div class="pt-4">
+                <div class="pt-2">
                     <a href="https://cart.easy.tools/checkout/medskrypty/ginekologia-i-poloznictwo-pierwsze-3-rozdzialy"
                         class="hero-gradient px-12 py-5 rounded-xl text-on-primary font-bold text-lg hover:scale-95 transition-transform duration-300 ambient-shadow inline-block"
                         style="">Wypróbuj darmowe DEMO</a>
                 </div>
             </div>
-            <div class="flex-1 w-full flex justify-center">
+            <div class="flex-1 w-full flex justify-center md:justify-end">
                 <div
-                    class="relative w-full aspect-square max-w-lg rounded-xl bg-surface-container-low overflow-hidden flex items-center justify-center p-8">
+                    class="relative w-full aspect-square max-w-xl rounded-xl bg-surface-container-low overflow-hidden flex items-center justify-center p-4 md:p-5">
                     <img alt="Medical student studying lo-fi illustration"
                         class="w-full h-full object-contain rounded-lg mix-blend-multiply opacity-90"
                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkmt6JZd8bZK4sifrGlDQZ4OJJHFh32Aoa6asIFV8s60FhGL-_PJr9szIUkdAwjmTzKLLmY0Y7wi87OMrfK0qX_tpjnTjDtoXbNwLfuRT0s9w4CPqDzEHZ_z13BV5ENQQNYHJIx2JwNr0CY1VI_gjqtp58xjPGeqMICWbR-6sAw0ETt3ozohWUzDpalWa0xJzOnEMDnuw-VBdkUqUuPyMVR1G8RtuEnAv60zxtN2llBPOgA1xr5id74VylJzkF6M2aibAd6E1X24wc"
@@ -1140,7 +1160,8 @@
                     </div>
                 </div>
             </div>
-            <div class="grid grid-cols-2 gap-12 font-inter text-sm tracking-wide">
+            <!-- Aby przywrócić kolumnę SOCIAL MEDIA: odkomentuj blok poniżej i zmień grid-cols-1 na grid-cols-2 -->
+            <div class="grid grid-cols-1 gap-12 font-inter text-sm tracking-wide">
                 <div class="space-y-4">
                     <div class="text-slate-100 font-bold uppercase tracking-widest text-[10px]">Prawne</div>
                     <ul class="space-y-2">
@@ -1152,6 +1173,7 @@
                                 target="_blank">Polityka Prywatności</a></li>
                     </ul>
                 </div>
+                <!-- SOCIAL MEDIA (tymczasowo ukryte)
                 <div class="space-y-4">
                     <div class="text-slate-100 font-bold uppercase tracking-widest text-[10px]">SOCIAL MEDIA</div>
                     <ul class="space-y-2">
@@ -1161,6 +1183,7 @@
                                 href="https://www.tiktok.com/@medskrypty.pl" target="_blank">TikTok</a></li>
                     </ul>
                 </div>
+                -->
             </div>
         </div>
         <div class="max-w-7xl mx-auto px-12 pb-12">
@@ -1226,7 +1249,7 @@
     <!-- Floating Progress Orb -->
     <div class="fixed bottom-8 right-8 z-50">
         <div id="floating-orb"
-            class="w-16 h-16 rounded-full glass-nav bg-white/40 ambient-shadow flex items-center justify-center text-primary group cursor-pointer hover:scale-110 transition-transform">
+            class="w-16 h-16 rounded-full glass-nav bg-[#f8f4ec]/75 ambient-shadow flex items-center justify-center text-primary group cursor-pointer hover:scale-110 transition-transform">
             <svg class="absolute inset-0 w-full h-full -rotate-90">
                 <circle class="text-secondary-fixed-dim" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor"
                     stroke-width="4"></circle>
@@ -1241,6 +1264,43 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+
+            // ── Menu mobilne ──────────────────────────────────────────────
+            const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+            const mobileMenu       = document.getElementById('mobile-menu');
+            const mobileMenuIcon   = document.getElementById('mobile-menu-icon');
+            const siteHeader       = document.querySelector('header');
+
+            function setMobileMenuOpen(isOpen) {
+                if (!mobileMenu || !mobileMenuToggle || !mobileMenuIcon) return;
+                mobileMenu.classList.toggle('hidden', !isOpen);
+                mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
+                mobileMenuToggle.setAttribute('aria-label', isOpen ? 'Zamknij menu' : 'Otwórz menu');
+                mobileMenuIcon.textContent = isOpen ? 'close' : 'menu';
+            }
+
+            if (mobileMenuToggle && mobileMenu) {
+                mobileMenuToggle.addEventListener('click', () => {
+                    const isCurrentlyHidden = mobileMenu.classList.contains('hidden');
+                    setMobileMenuOpen(isCurrentlyHidden);
+                });
+
+                mobileMenu.querySelectorAll('.mobile-menu-link').forEach(link => {
+                    link.addEventListener('click', () => setMobileMenuOpen(false));
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!mobileMenu.classList.contains('hidden') && siteHeader && !siteHeader.contains(e.target)) {
+                        setMobileMenuOpen(false);
+                    }
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+                        setMobileMenuOpen(false);
+                    }
+                });
+            }
 
             // ── FAQ ───────────────────────────────────────────────────────
             document.querySelectorAll('.faq-toggle').forEach(toggle => {
